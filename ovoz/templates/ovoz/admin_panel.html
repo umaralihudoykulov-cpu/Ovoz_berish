@@ -1,0 +1,50 @@
+{% extends 'ovoz/asosiy.html' %}
+
+{% block sarlavha %}Admin panel{% endblock %}
+
+{% block kontent %}
+<div class="sahifa-sarlavha">
+    <h1>Admin panel</h1>
+    <a href="{% url 'savol_yaratish' %}" class="asosiy-tugma">+ Yangi savol</a>
+</div>
+
+<div class="jadval-qobiq">
+    <table class="jadval">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Savol</th>
+                <th>Holati</th>
+                <th>Variantlar</th>
+                <th>Jami ovoz</th>
+                <th>Amallar</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for savol in savollar %}
+                <tr>
+                    <td>{{ savol.id }}</td>
+                    <td>{{ savol.sarlavha }}</td>
+                    <td>
+                        {% if savol.faol %}
+                            <span class="holat faol">Faol</span>
+                        {% else %}
+                            <span class="holat nofaol">Nofaol</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ savol.variantlar.count }}</td>
+                    <td>{{ savol.jami_ovozlar_soni }}</td>
+                    <td class="amal-ustun">
+                        <a href="{% url 'savol_tahrirlash' savol.id %}" class="kichik-tugma sariq">Tahrirlash</a>
+                        <a href="{% url 'savol_ochirish' savol.id %}" class="kichik-tugma qizil">O‘chirish</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="6">Hozircha savollar yo‘q.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

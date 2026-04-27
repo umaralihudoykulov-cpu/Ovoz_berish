@@ -1,0 +1,51 @@
+{% extends 'ovoz/asosiy.html' %}
+
+{% block sarlavha %}{{ savol.sarlavha }}{% endblock %}
+
+{% block kontent %}
+<div class="karta katta-karta">
+    <h1>{{ savol.sarlavha }}</h1>
+
+    {% if savol.tavsif %}
+        <p class="tavsif">{{ savol.tavsif }}</p>
+    {% endif %}
+
+    {% if not ovoz_bergan %}
+        <form method="post" action="{% url 'ovoz_berish' savol.slug %}">
+            {% csrf_token %}
+            <div class="variantlar">
+                {% for variant in savol.variantlar.all %}
+                    <label class="variant-qator">
+                        <input type="radio" name="variant" value="{{ variant.id }}">
+                        <span>{{ variant.matn }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="asosiy-tugma">Ovoz berish</button>
+        </form>
+    {% else %}
+        <div class="natijalar">
+            {% for natija in natijalar %}
+                <div class="natija-blok">
+                    <div class="natija-matn">
+                        <span>{{ natija.matn }}</span>
+                        <span>{{ natija.foiz }}%</span>
+                    </div>
+                    <div class="progress-qobiq">
+                        <div class="progress-ich" style="width: {{ natija.foiz }}%;"></div>
+                    </div>
+                    <small>{{ natija.ovozlar_soni }} ta ovoz</small>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="natija-tugmalari">
+            <form method="post" action="{% url 'chiqish' %}" class="logout-past">
+                {% csrf_token %}
+                <button type="submit" class="kichik-tugma qizil">Chiqish</button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

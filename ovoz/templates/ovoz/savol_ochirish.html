@@ -1,0 +1,20 @@
+{% extends 'ovoz/asosiy.html' %}
+
+{% block sarlavha %}Savolni o‘chirish{% endblock %}
+
+{% block kontent %}
+<div class="markaziy-karta kichik-karta">
+    <h1>Savolni o‘chirish</h1>
+    <p>Quyidagi savolni o‘chirmoqchimisiz?</p>
+
+    <div class="ochirish-quti">
+        <strong>{{ savol.sarlavha }}</strong>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="kichik-tugma qizil">Ha, o‘chirilsin</button>
+        <a href="{% url 'admin_panel' %}" class="kichik-tugma kulrang">Bekor qilish</a>
+    </form>
+</div>
+{% endblock %}

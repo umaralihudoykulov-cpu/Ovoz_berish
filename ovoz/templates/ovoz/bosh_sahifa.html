@@ -1,0 +1,66 @@
+{% extends 'ovoz/asosiy.html' %}
+
+{% block sarlavha %}Bosh sahifa - Ovoz berish{% endblock %}
+
+{% block kontent %}
+<section class="qahramon">
+    <h1>Ovoz berish platformasiga xush kelibsiz</h1>
+    <p>Turli savollar bo‘yicha ovoz bering va natijalarni foizlarda ko‘ring.</p>
+</section>
+
+{% if savollar_malumoti %}
+    <div class="kartalar">
+        {% for element in savollar_malumoti %}
+            <div class="karta">
+                <h2>{{ element.savol.sarlavha }}</h2>
+
+                {% if element.savol.tavsif %}
+                    <p class="tavsif">{{ element.savol.tavsif }}</p>
+                {% endif %}
+
+                {% if not element.ovoz_bergan %}
+                    <form method="post" action="{% url 'ovoz_berish' element.savol.slug %}">
+                        {% csrf_token %}
+                        <div class="variantlar">
+                            {% for variant in element.savol.variantlar.all %}
+                                <label class="variant-qator">
+                                    <input type="radio" name="variant" value="{{ variant.id }}">
+                                    <span>{{ variant.matn }}</span>
+                                </label>
+                            {% endfor %}
+                        </div>
+                        <button type="submit" class="asosiy-tugma">Ovoz berish</button>
+                    </form>
+                {% else %}
+                    <div class="natijalar">
+                        {% for natija in element.natijalar %}
+                            <div class="natija-blok">
+                                <div class="natija-matn">
+                                    <span>{{ natija.matn }}</span>
+                                    <span>{{ natija.foiz }}%</span>
+                                </div>
+                                <div class="progress-qobiq">
+                                    <div class="progress-ich" style="width: {{ natija.foiz }}%;"></div>
+                                </div>
+                                <small>{{ natija.ovozlar_soni }} ta ovoz</small>
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="natija-tugmalari">
+                        <form method="post" action="{% url 'chiqish' %}" class="logout-past">
+                            {% csrf_token %}
+                            <button type="submit" class="kichik-tugma qizil">Chiqish</button>
+                        </form>
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="karta">
+        <h3>Hozircha faol savollar yo‘q</h3>
+        <p>Admin yangi savol qo‘shgandan keyin bu yerda ko‘rinadi.</p>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'ovoz/asosiy.html' %}
+
+{% block sarlavha %}{{ sahifa_sarlavhasi }}{% endblock %}
+
+{% block kontent %}
+<div class="markaziy-karta">
+    <h1>{{ sahifa_sarlavhasi }}</h1>
+
+    <form method="post" class="forma">
+        {% csrf_token %}
+
+        <div class="forma-guruh">
+            <label for="{{ savol_forma.sarlavha.id_for_label }}">Savol sarlavhasi</label>
+            {{ savol_forma.sarlavha }}
+        </div>
+
+        <div class="forma-guruh">
+            <label for="{{ savol_forma.tavsif.id_for_label }}">Tavsif</label>
+            {{ savol_forma.tavsif }}
+        </div>
+
+        <div class="forma-guruh belgi-qator">
+            <label for="{{ savol_forma.faol.id_for_label }}">Savol faol bo‘lsin</label>
+            {{ savol_forma.faol }}
+        </div>
+
+        <hr class="ajratgich">
+
+        <h3>Variantlar</h3>
+
+        {% for field in variant_forma %}
+            <div class="forma-guruh">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="asosiy-tugma">{{ tugma_matni }}</button>
+    </form>
+</div>
+{% endblock %}

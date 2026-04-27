@@ -1,0 +1,25 @@
+{% extends 'ovoz/asosiy.html' %}
+
+{% block sarlavha %}Kirish{% endblock %}
+
+{% block kontent %}
+<div class="markaziy-karta kichik-karta">
+    <h1>Tizimga kirish</h1>
+
+    <form method="post" class="forma">
+        {% csrf_token %}
+
+        <div class="forma-guruh">
+            <label for="{{ form.username.id_for_label }}">Foydalanuvchi nomi</label>
+            {{ form.username }}
+        </div>
+
+        <div class="forma-guruh">
+            <label for="{{ form.password.id_for_label }}">Parol</label>
+            {{ form.password }}
+        </div>
+
+        <button type="submit" class="asosiy-tugma">Kirish</button>
+    </form>
+</div>
+{% endblock %}

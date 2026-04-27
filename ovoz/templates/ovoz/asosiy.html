@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block sarlavha %}Ovoz berish tizimi{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'ovoz/css/uslub.css' %}">
+</head>
+<body>
+    <header class="yuqori-qism">
+        <div class="konteyner yuqori-ichki">
+            <a href="{% url 'bosh_sahifa' %}" class="logo">🗳️ Ovoz.uz</a>
+
+            <nav class="menyu">
+                <a href="{% url 'bosh_sahifa' %}">Bosh sahifa</a>
+
+                {% if request.user.is_authenticated and request.user.is_staff %}
+                    <a href="{% url 'admin_panel' %}">Admin panel</a>
+                {% endif %}
+
+                {% if request.user.is_authenticated %}
+                    <span class="foydalanuvchi-ismi">{{ request.user.username }}</span>
+
+                    <form method="post" action="{% url 'chiqish' %}" class="chiqish-formasi">
+                        {% csrf_token %}
+                        <button type="submit" class="chiqish-tugmasi">Chiqish</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'kirish' %}" class="kirish-tugmasi">Kirish</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="konteyner asosiy-kontent">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="xabar xabar-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block kontent %}
+        {% endblock %}
+    </main>
+
+    <footer class="pastki-qism">
+        <div class="konteyner">
+            <p>© 2026 Ovoz berish tizimi. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+</body>
+</html>
